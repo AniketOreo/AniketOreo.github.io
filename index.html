@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniket Oraon | AI & Full-Stack Software Engineer</title>
+    <meta name="description" content="Portfolio of Aniket Oraon - Computer Science student at BIT Mesra, building scalable web systems, autonomous AI agents, and semantic search retrieval pipelines.">
+    <meta name="keywords" content="Aniket Oraon, Software Engineer, Full-Stack Developer, AI Engineer, BIT Mesra, Portfolio, RAG, React, Python">
+    <meta name="author" content="Aniket Oraon">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Aniket Oraon | AI & Full-Stack Software Engineer">
+    <meta property="og:description" content="CSE @ BIT Mesra. Building scalable distributed systems, AI agents, and semantic search architectures.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts (Fallback to system fonts seamlessly) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: rgba(18, 24, 38, 0.75);
+            --bg-card-hover: rgba(26, 34, 52, 0.85);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.4);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --brand-cyan: #38bdf8;
+            --brand-indigo: #6366f1;
+            --brand-purple: #a855f7;
+            --brand-emerald: #10b981;
+            --brand-amber: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+        }
+
+        body {
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+                        radial-gradient(circle at 10% 40%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 70%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                        var(--bg-dark);
+            min-height: 100vh;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Typography */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--brand-cyan) 0%, var(--brand-indigo) 50%, var(--brand-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-card);
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px -12px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1rem 0;
+            transition: padding 0.3s ease;
+        }
+
+        .nav-wrapper {
+            background: rgba(12, 16, 27, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            padding: 0.75rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-badge {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-cyan), var(--brand-indigo));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #fff;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .btn-resume {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #fff;
+            padding: 0.55rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-resume:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 9rem;
+            padding-bottom: 5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .pill-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(30, 27, 75, 0.6);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #c7d2fe;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.4rem 1.1rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #34d399;
+            box-shadow: 0 0 10px #34d399;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .hero-desc {
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .hero-desc strong {
+            color: #fff;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--brand-cyan), var(--brand-indigo));
+            color: #fff;
+            padding: 0.85rem 1.85rem;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            padding: 0.85rem 1.85rem;
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Social Icons */
+        .social-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .social-link {
+            width: 2.8rem;
+            height: 2.8rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-color: var(--brand-indigo);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            font-weight: 700;
+        }
+
+        /* Section Headers */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .tag-pill::before {
+            content: '';
+            width: 1.5rem;
+            height: 2px;
+            background: currentColor;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-icon-wrapper {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-badge {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2rem;
+            width: 2px;
+            background: linear-gradient(180deg, var(--brand-cyan), var(--brand-indigo), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 4.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 2rem;
+            top: 1.5rem;
+            transform: translate(-50%, -50%);
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--brand-cyan);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+            gap: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--brand-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+        }
+
+        .timeline-org {
+            font-size: 0.95rem;
+            color: var(--brand-indigo);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-bullets {
+            list-style: disc inside;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            space-y: 0.5rem;
+        }
+
+        .timeline-bullets li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .timeline-bullets strong {
+            color: #fff;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-tag {
+            font-size: 0.72rem;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            width: fit-content;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
+        }
+
+        .project-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .project-bullets {
+            list-style: disc inside;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-bullets li {
+            margin-bottom: 0.45rem;
+            line-height: 1.55;
+        }
+
+        .project-bullets strong {
+            color: #fff;
+        }
+
+        .project-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .project-techs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.35rem;
+        }
+
+        .btn-project-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.65rem 1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 0.6rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-project-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Achievements Grid */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .achievement-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .achievement-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .achievement-sub {
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.4rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+            padding: 3.5rem 2rem;
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, rgba(18, 24, 38, 0.75) 70%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+        }
+
+        .copy-email-bar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: rgba(8, 11, 18, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            padding: 0.4rem 0.5rem 0.4rem 1.25rem;
+            max-width: 420px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        .copy-email-text {
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-copy {
+            background: var(--brand-indigo);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.1rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-copy:hover {
+            background: #4f46e5;
+        }
+
+        .contact-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.5rem 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-content a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-content a:hover {
+            color: #fff;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--brand-indigo);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .nav-links, .btn-resume {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .timeline::before {
+                left: 1rem;
+            }
+            .timeline-item {
+                padding-left: 2.5rem;
+            }
+            .timeline-dot {
+                left: 1rem;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#home" class="brand-logo">
+                    <div class="logo-badge">AO</div>
+                    <span>Aniket Oraon</span>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div>
+                    <a href="resume.pdf" target="_blank" class="btn-resume">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Resume PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="pill-status">
+                <span class="pulse-dot"></span>
+                <span>Available for 2026/2027 SWE & AI Engineering Internships</span>
+            </div>
+
+            <h1>Building <span class="gradient-text">Autonomous AI Agents</span><br>& Scalable Systems.</h1>
+
+            <p class="hero-desc">
+                I'm <strong>Aniket Oraon</strong>, a Computer Science undergraduate at <strong>Birla Institute of Technology, Mesra</strong>. Focused on architecting production-grade full-stack platforms, low-latency microservices, and semantic retrieval pipelines.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn-primary">
+                    <span>Explore Featured Projects</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="resume.pdf" target="_blank" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#f87171;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span>View Resume (PDF)</span>
+                </a>
+                <a href="#contact" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span>Get in Touch</span>
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-bar">
+                <a href="https://github.com/AniketOreo" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/aniket-oraon-b754b8281" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn Profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="mailto:aniketoraon014@gmail.com" class="social-link" title="Direct Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </a>
+                <a href="https://codeforces.com/profile/AniketOreo" target="_blank" rel="noopener noreferrer" class="social-link" title="Codeforces Profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 7.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-3 0v-12a1.5 1.5 0 0 1 1.5-1.5zm7.5-4.5a1.5 1.5 0 0 1 1.5 1.5v16.5a1.5 1.5 0 0 1-3 0v-16.5a1.5 1.5 0 0 1 1.5-1.5zm7.5 9a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-3 0v-7.5a1.5 1.5 0 0 1 1.5-1.5z"/></svg>
+                </a>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="card stat-box">
+                    <div class="stat-num" style="color: var(--brand-cyan);">400+</div>
+                    <div class="stat-label">LeetCode DSA Solved</div>
+                </div>
+                <div class="card stat-box">
+                    <div class="stat-num" style="color: var(--brand-indigo);">10+</div>
+                    <div class="stat-label">Merged PRs (GSSoC)</div>
+                </div>
+                <div class="card stat-box">
+                    <div class="stat-num" style="color: var(--brand-purple);">95%</div>
+                    <div class="stat-label">Semantic Match Accuracy</div>
+                </div>
+                <div class="card stat-box">
+                    <div class="stat-num" style="color: var(--brand-emerald);">Finalist</div>
+                    <div class="stat-label">Hack-A-Bit Techfest</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: center;">
+                <div>
+                    <div class="card" style="position: relative; overflow: hidden;">
+                        <div style="width: 4rem; height: 4rem; border-radius: 1rem; background: linear-gradient(135deg, var(--brand-cyan), var(--brand-indigo)); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin-bottom: 1.5rem; color: #fff;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                        </div>
+                        <h3 style="font-size: 1.35rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem;">Aniket Oraon</h3>
+                        <p class="mono" style="font-size: 0.85rem; color: var(--brand-cyan); margin-bottom: 1rem;">B.Tech Computer Science & Engineering</p>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">
+                            Birla Institute of Technology, Mesra, Ranchi<br>
+                            <span style="font-size: 0.8rem; color: var(--text-dim);">Graduating Class of 2027 • CGPA: 7.35</span>
+                        </p>
+                        <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.6rem;" class="mono">
+                            <div>📍 Jamshedpur & Ranchi, India</div>
+                            <div>✉️ aniketoraon014@gmail.com</div>
+                            <div>📞 +91 7488247327</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="tag-pill" style="color: var(--brand-cyan);">Background & Focus</div>
+                    <h2 class="section-title">Bridging rigorous algorithms with modern <span class="gradient-text">Applied AI systems</span>.</h2>
+                    <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; display: flex; flex-direction: column; gap: 1rem;">
+                        <p>
+                            I specialize in building intelligent, data-driven applications that scale. My technical journey combines algorithmic problem-solving (solving over 400+ problems on LeetCode) with hands-on systems programming in Java, Python, and C++.
+                        </p>
+                        <p>
+                            Recently, my work centers around <strong style="color: #fff;">Autonomous AI Agents, Retrieval-Augmented Generation (RAG)</strong>, and <strong style="color: #fff;">Semantic Search</strong> using vector databases like Qdrant and LLM orchestrations. Whether streaming live location telemetry with sub-50ms latency or training time-series signal classification models, I care deeply about performance, reliability, and clean architecture.
+                        </p>
+                        <p>
+                            Beyond code, I have contributed to open-source developer toolkits during <strong style="color: #fff;">GSSoC 2025</strong> and automated multi-department procurement workflows at <strong style="color: #fff;">CSIR - National Metallurgical Laboratory</strong>.
+                        </p>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem;">
+                        <span class="skill-badge">⚡ Low-Latency WebSockets</span>
+                        <span class="skill-badge">🤖 AI Agent Architectures</span>
+                        <span class="skill-badge">🔍 Vector Embeddings & Semantic Search</span>
+                        <span class="skill-badge">📊 Time-Series Machine Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="tag-pill" style="color: var(--brand-indigo);">Technical Proficiency</div>
+                <h2 class="section-title">Core Technologies & Tools</h2>
+                <p class="section-subtitle">A verified breakdown of languages, frameworks, vector engines, and development practices I use to ship production software.</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <!-- 1. AI & Semantic Search -->
+                <div class="card">
+                    <div class="skill-icon-wrapper" style="background: rgba(168, 85, 247, 0.12); color: var(--brand-purple);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 4.418 3.582 8 8 8s8-3.582 8-8a8 8 0 0 0-8-8z"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">AI & Semantic Search</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">LLM agentic workflows, dense vector embeddings, and retrieval pipelines.</p>
+                    <div class="skill-badge-group">
+                        <span class="skill-badge" style="color: #d8b4fe; border-color: rgba(168, 85, 247, 0.3);">AI Agents</span>
+                        <span class="skill-badge" style="color: #d8b4fe; border-color: rgba(168, 85, 247, 0.3);">Semantic Search</span>
+                        <span class="skill-badge" style="color: #d8b4fe; border-color: rgba(168, 85, 247, 0.3);">RAG Implementation</span>
+                        <span class="skill-badge" style="color: #d8b4fe; border-color: rgba(168, 85, 247, 0.3);">Gemini API</span>
+                        <span class="skill-badge" style="color: #d8b4fe; border-color: rgba(168, 85, 247, 0.3);">Prompt Engineering</span>
+                    </div>
+                </div>
+
+                <!-- 2. Web & Architectures -->
+                <div class="card">
+                    <div class="skill-icon-wrapper" style="background: rgba(56, 189, 248, 0.12); color: var(--brand-cyan);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">Web & Architectures</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Full-stack web engineering, real-time protocols, and REST microservices.</p>
+                    <div class="skill-badge-group">
+                        <span class="skill-badge" style="color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3);">React.js</span>
+                        <span class="skill-badge" style="color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3);">Node.js</span>
+                        <span class="skill-badge" style="color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3);">Express.js</span>
+                        <span class="skill-badge" style="color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3);">REST APIs</span>
+                        <span class="skill-badge" style="color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3);">WebSockets (Socket.IO)</span>
+                    </div>
+                </div>
+
+                <!-- 3. Programming Languages -->
+                <div class="card">
+                    <div class="skill-icon-wrapper" style="background: rgba(99, 102, 241, 0.12); color: var(--brand-indigo);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">Languages</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Core languages used for systems engineering, backend logic, and algorithms.</p>
+                    <div class="skill-badge-group">
+                        <span class="skill-badge" style="color: #a5b4fc; border-color: rgba(99, 102, 241, 0.3);">Python</span>
+                        <span class="skill-badge" style="color: #a5b4fc; border-color: rgba(99, 102, 241, 0.3);">Java</span>
+                        <span class="skill-badge" style="color: #a5b4fc; border-color: rgba(99, 102, 241, 0.3);">C++</span>
+                        <span class="skill-badge" style="color: #a5b4fc; border-color: rgba(99, 102, 241, 0.3);">JavaScript</span>
+                        <span class="skill-badge" style="color: #a5b4fc; border-color: rgba(99, 102, 241, 0.3);">PHP</span>
+                    </div>
+                </div>
+
+                <!-- 4. Databases & Vector Stores -->
+                <div class="card">
+                    <div class="skill-icon-wrapper" style="background: rgba(16, 185, 129, 0.12); color: var(--brand-emerald);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">Databases & Vector Stores</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Relational schemas, NoSQL document stores, and vector database engines.</p>
+                    <div class="skill-badge-group">
+                        <span class="skill-badge" style="color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3);">Qdrant (Vector DB)</span>
+                        <span class="skill-badge" style="color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3);">MongoDB</span>
+                        <span class="skill-badge" style="color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3);">MySQL</span>
+                        <span class="skill-badge" style="color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3);">SQL Server</span>
+                    </div>
+                </div>
+
+                <!-- 5. Core CS Fundamentals -->
+                <div class="card">
+                    <div class="skill-icon-wrapper" style="background: rgba(245, 158, 11, 0.12); color: var(--brand-amber);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">Core CS Fundamentals</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Algorithmic efficiency, multithreading concepts, and system architecture.</p>
+                    <div class="skill-badge-group">
+                        <span class="skill-badge" style="color: #fcd34d; border-color: rgba(245, 158, 11, 0.3);">DSA</span>
+                        <span class="skill-badge" style="color: #fcd34d; border-color: rgba(245, 158, 11, 0.3);">DBMS</span>
+                        <span class="skill-badge" style="color: #fcd34d; border-color: rgba(245, 158, 11, 0.3);">Operating Systems</span>
+                        <span class="skill-badge" style="color: #fcd34d; border-color: rgba(245, 158, 11, 0.3);">System Design</span>
+                        <span class="skill-badge" style="color: #fcd34d; border-color: rgba(245, 158, 11, 0.3);">OOPs</span>
+                    </div>
+                </div>
+
+                <!-- 6. DevOps & Tools -->
+                <div class="card">
+                    <div class="skill-icon-wrapper" style="background: rgba(244, 63, 94, 0.12); color: #fb7185;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">DevOps & Practices</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Containerization, version control, and continuous integration workflows.</p>
+                    <div class="skill-badge-group">
+                        <span class="skill-badge" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.3);">Git & GitHub</span>
+                        <span class="skill-badge" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.3);">Docker</span>
+                        <span class="skill-badge" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.3);">CI/CD</span>
+                        <span class="skill-badge" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.3);">Azure</span>
+                        <span class="skill-badge" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.3);">SDLC</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="tag-pill" style="color: var(--brand-cyan);">Professional Journey</div>
+                <h2 class="section-title">Work Experience</h2>
+            </div>
+
+            <div class="timeline">
+                
+                <!-- CSIR - NML -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="card">
+                        <div class="timeline-header">
+                            <div class="timeline-title">Web Development Intern</div>
+                            <div class="timeline-date">May 2024 – July 2024</div>
+                        </div>
+                        <div class="timeline-org">CSIR - National Metallurgical Laboratory (RPBD Division) • Jamshedpur, India</div>
+                        <ul class="timeline-bullets">
+                            <li>Engineered the core <strong>Annual Project Procurement (APP)</strong> module using PHP, MySQL, and JavaScript to automate multi-project workflows across departments.</li>
+                            <li>Implemented multi-entity relational workflows (<strong>Project &rarr; APP &rarr; Item</strong>) with PHP/MySQL for transactional storage, retrieval, and dynamic reporting.</li>
+                            <li>Built 8+ field dynamic forms with JavaScript validation and automated serial numbering; deployed on WAMP/Apache.</li>
+                            <li>Engaged with cross-departmental stakeholders to map manual procurement bottlenecks into digitized workflows, improving administrative efficiency and reducing turnaround time by <strong>40%</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- GSSoC 2025 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="border-color: var(--brand-indigo); box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);"></div>
+                    <div class="card">
+                        <div class="timeline-header">
+                            <div class="timeline-title">Open Source Contributor (GSSoC 2025)</div>
+                            <div class="timeline-date" style="color: var(--brand-indigo); border-color: rgba(99, 102, 241, 0.3); background: rgba(99, 102, 241, 0.1);">2025 • Remote</div>
+                        </div>
+                        <div class="timeline-org">GirlScript Summer of Code</div>
+                        <ul class="timeline-bullets">
+                            <li>Selected as an <strong>Open Source Contributor</strong> for GSSoC 2025, successfully merging <strong>10+ pull requests</strong> to active developer codebases.</li>
+                            <li>Collaborated with distributed teams in an Agile environment via Git & GitHub, participating in <strong>peer code reviews</strong>, resolving merge conflicts, and writing unit tests for open issues.</li>
+                            <li>Enhanced React UI components, improved accessibility, and documented functionality for maintainers.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="tag-pill" style="color: var(--brand-purple);">Engineering Systems</div>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Real-world systems showcasing low-latency WebSocket communication, vector search pipelines, and applied machine learning.</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- 1. YatriRaksha -->
+                <div class="card project-card">
+                    <div>
+                        <div class="project-tag" style="background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3);">
+                            AI Agent & Semantic Search
+                        </div>
+                        <h3 class="project-title">YatriRaksha – Smart Tourist Safety Platform</h3>
+                        <p class="project-desc">
+                            Highway emergency alerting and incident assistance platform cutting average emergency response delay by 60%.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Architected an <strong>AI Agent & Semantic Search pipeline</strong> using <strong>Qdrant vector database</strong> and <strong>Gemini API</strong>, generating dense embeddings to enable context-aware retrieval with <strong>95% semantic accuracy</strong>.</li>
+                            <li>Built backend REST microservices in <strong>Node.js/Express</strong> and <strong>MongoDB</strong> capable of handling <strong>1,000+</strong> concurrent real-time location telemetry streams.</li>
+                            <li>Designed an interactive dispatcher dashboard with live GPS tracking via Google Maps and automated Twilio incident alerts.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="project-techs">
+                            <span class="project-tech">Node.js</span>
+                            <span class="project-tech">Express</span>
+                            <span class="project-tech">Qdrant Vector DB</span>
+                            <span class="project-tech">Gemini API</span>
+                            <span class="project-tech">MongoDB</span>
+                        </div>
+                        <a href="https://github.com/AniketOreo" target="_blank" rel="noopener noreferrer" class="btn-project-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            View Repository on GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Real-Time Delivery Tracking -->
+                <div class="card project-card">
+                    <div>
+                        <div class="project-tag" style="background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3);">
+                            MERN & WebSockets
+                        </div>
+                        <h3 class="project-title">Real-Time Delivery Tracking & Order Management</h3>
+                        <p class="project-desc">
+                            Scalable logistics delivery platform supporting 3 dedicated portals, optimizing driver assignments and reducing overhead by 30%.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Integrated <strong>Socket.IO</strong> and <strong>Google Maps API</strong> to stream live fleet telematics with <strong>sub-50ms latency</strong> for real-time order tracking.</li>
+                            <li>Designed a secure last-mile delivery workflow using <strong>auto-generated OTP</strong> verification to eliminate unauthorized handoffs.</li>
+                            <li>Developed an autonomous <strong>AI Customer Agent</strong> using the <strong>Gemini API</strong> and prompt engineering, resolving <strong>40% of queries</strong> without human intervention.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="project-techs">
+                            <span class="project-tech">React.js</span>
+                            <span class="project-tech">Node.js</span>
+                            <span class="project-tech">Socket.IO</span>
+                            <span class="project-tech">Google Maps API</span>
+                            <span class="project-tech">JWT</span>
+                        </div>
+                        <a href="https://github.com/AniketOreo" target="_blank" rel="noopener noreferrer" class="btn-project-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            View Repository on GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. HAR Model -->
+                <div class="card project-card">
+                    <div>
+                        <div class="project-tag" style="background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3);">
+                            Applied ML & Sensor Telemetry
+                        </div>
+                        <h3 class="project-title">Human Activity Recognition (HAR) Model</h3>
+                        <p class="project-desc">
+                            Machine Learning classification pipeline predicting human physical activities from high-frequency smartphone sensor streams.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Developed an ML classification pipeline processing multi-axis <strong>accelerometer and gyroscope time-series sensor telemetry</strong>, applying noise filtration.</li>
+                            <li>Performed extensive <strong>data analytics</strong> and feature engineering on high-frequency sensor streams to capture distinct spatial-temporal movement patterns.</li>
+                            <li>Trained and benchmarked <strong>Random Forest</strong> and <strong>Support Vector Machines (SVM)</strong> models to achieve high predictive accuracy in motion detection.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="project-techs">
+                            <span class="project-tech">Python</span>
+                            <span class="project-tech">Scikit-Learn</span>
+                            <span class="project-tech">Pandas</span>
+                            <span class="project-tech">Random Forest</span>
+                            <span class="project-tech">SVM</span>
+                        </div>
+                        <a href="https://github.com/AniketOreo" target="_blank" rel="noopener noreferrer" class="btn-project-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            View Repository on GitHub
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="tag-pill" style="color: var(--brand-amber);">Recognition</div>
+                <h2 class="section-title">Achievements & Milestones</h2>
+            </div>
+
+            <div class="achievements-grid">
+                
+                <div class="card achievement-card">
+                    <div class="achievement-icon" style="background: rgba(245, 158, 11, 0.12); color: var(--brand-amber);">
+                        🏆
+                    </div>
+                    <div>
+                        <div class="achievement-title">Hack-A-Bit Finalist</div>
+                        <div class="achievement-sub" style="color: #fcd34d;">Pantheon Tech-Fest • BIT Mesra</div>
+                        <div class="achievement-desc">Finalist at Hack-A-Bit; active competitor across university hackathons including Code-A-Thon and Codezilla.</div>
+                    </div>
+                </div>
+
+                <div class="card achievement-card">
+                    <div class="achievement-icon" style="background: rgba(56, 189, 248, 0.12); color: var(--brand-cyan);">
+                        ⚡
+                    </div>
+                    <div>
+                        <div class="achievement-title">400+ DSA Solved</div>
+                        <div class="achievement-sub" style="color: #7dd3fc;">LeetCode & Problem Solving</div>
+                        <div class="achievement-desc">Solved 400+ algorithmic problems across trees, dynamic programming, graphs, and system design fundamentals.</div>
+                    </div>
+                </div>
+
+                <div class="card achievement-card">
+                    <div class="achievement-icon" style="background: rgba(99, 102, 241, 0.12); color: var(--brand-indigo);">
+                        🌐
+                    </div>
+                    <div>
+                        <div class="achievement-title">GSSoC 2025 Contributor</div>
+                        <div class="achievement-sub" style="color: #a5b4fc;">GirlScript Summer of Code</div>
+                        <div class="achievement-desc">Recognized open-source contributor with 10+ merged pull requests across active production repositories.</div>
+                    </div>
+                </div>
+
+                <div class="card achievement-card">
+                    <div class="achievement-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--brand-emerald);">
+                        📜
+                    </div>
+                    <div>
+                        <div class="achievement-title">CSIR-NML Certification</div>
+                        <div class="achievement-sub" style="color: #6ee7b7;">Govt. of India Research Org</div>
+                        <div class="achievement-desc">Awarded certificate for engineering and delivering the Annual Project Procurement Plan (APP) Addition Module.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-box">
+                <div class="tag-pill" style="color: var(--brand-indigo); margin-bottom: 0.5rem;">Connect</div>
+                <h2 style="font-size: 2.6rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">Let's Build Something Impactful</h2>
+                <p style="color: var(--text-muted); font-size: 1rem; max-width: 520px; margin: 0 auto 2rem; line-height: 1.6;">
+                    I am actively seeking software engineering and AI internship opportunities. Feel free to reach out directly via email or LinkedIn!
+                </p>
+
+                <!-- Copy Email Input -->
+                <div class="copy-email-bar">
+                    <span class="copy-email-text" id="emailVal">aniketoraon014@gmail.com</span>
+                    <button class="btn-copy" id="copyBtn">Copy Email</button>
+                </div>
+
+                <div class="contact-links">
+                    <a href="mailto:aniketoraon014@gmail.com" class="btn-primary" style="font-size: 0.85rem; padding: 0.75rem 1.6rem;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        Direct Mail
+                    </a>
+                    <a href="https://www.linkedin.com/in/aniket-oraon-b754b8281" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: 0.85rem; padding: 0.75rem 1.6rem;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/AniketOreo" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: 0.85rem; padding: 0.75rem 1.6rem;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>© 2026 Aniket Oraon • Built with semantic HTML5 & modern CSS.</div>
+            <div>
+                <a href="#home">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">✓ Email address copied to clipboard!</div>
+
+    <script>
+        // Copy Email functionality
+        const copyBtn = document.getElementById('copyBtn');
+        const emailVal = document.getElementById('emailVal').innerText;
+        const toast = document.getElementById('toast');
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(emailVal).then(() => {
+                copyBtn.innerText = 'Copied!';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    copyBtn.innerText = 'Copy Email';
+                    toast.classList.remove('show');
+                }, 2500);
+            });
+        });
+
+        // Navbar blur on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.style.padding = '0.6rem 0';
+            } else {
+                navbar.style.padding = '1rem 0';
+            }
+        });
+    </script>
+</body>
+</html>
